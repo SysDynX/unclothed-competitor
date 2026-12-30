@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The unclothed competitor</title>
+<meta name="claude:search" content="Interactive explainer of the 2012 system dynamics case study 'A competitor's strategy unclothed' about MIIA, a nonprofit municipal insurer facing a price war. Readers click underlined terms to open nested inline definitions, view redrawn charts and move sliders in a toy insurance cash model. Newspaper look: pink ground, teal and claret.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe9e2,#1c1512);--ink:light-dark(#1a1817,#f6e9e3);--soft:light-dark(#5c4f4a,#c3aea5);--line:light-dark(#d9b9ae,#4b3a33);--teal:light-dark(#0b6670,#5cc3cd);--claret:light-dark(#990f3d,#ff86a6);--panel:light-dark(#fff7f3,#271d19);--d1:light-dark(#fffaf7,#2b211c);--d2:light-dark(#f8d9ce,#3a2b25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,52px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1080px;margin-inline:auto}
+section{border-top:1px solid var(--line)}
+.text{max-width:1080px}.text>p,.text>.def{max-width:68ch}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin-block:0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800;margin-block:0 14px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0 0 2px}
+p{margin:0 0 14px}
+.note{font-size:14px;color:var(--soft);line-height:1.5}
+svg{display:block;width:100%;height:260px}svg text{font:600 13px "Libre Franklin",Arial,sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-block:26px 12px}
+dfn{font-style:normal;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;border-radius:3px}
+dfn:hover,dfn[aria-expanded=true]{background:var(--d2)}dfn[aria-expanded=true]{color:var(--claret);text-decoration-color:var(--claret)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.def{background:var(--d1);border:1px solid var(--line);border-radius:6px;padding:10px 12px 10px 14px;margin:0 0 14px;margin-left:16px;font-size:16px;line-height:1.5}
+.def .def{margin:10px 0 2px 10px;background:var(--d2)}.def .def .def{background:var(--d1)}.def .def .def .def{background:var(--d2)}
+.def>p{margin:0}.def>button{float:right;margin:-6px -6px 0 8px}
+.def>button{width:36px;height:36px;border:0;background:none;color:var(--soft);font:400 22px/1 Arial;cursor:pointer}
+#shut{position:fixed;right:16px;bottom:16px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--claret);color:var(--bg);font:600 15px "Libre Franklin",Arial,sans-serif;cursor:pointer;z-index:2}
+#shut[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header>
+<h1>The rival winning the market was running out of money</h1>
+<div class="text"><p>In 1995 a nonprofit insurer of Massachusetts towns seemed about to be priced out of existence. A small <dfn data-k="sd">system dynamics</dfn> model, fitted to scraps of public data, showed that its rival’s prices could not last. The nonprofit stopped fighting the <dfn data-k="pricewar">price war</dfn>, and outlasted it.</p>
+<p class="note">Click any underlined term to open its meaning, and click it again to close it. Definitions contain further terms of their own.</p></div>
+<div class="two">
+<div><h3>What everyone could see: property insured</h3><p class="note">Billions of dollars, by fiscal year</p><svg id="c1" role="img" aria-label="Property insured. The competitor rises from 0.5 to 6.6 billion dollars by 1996 while MIIA rises from 1.0 to 3.4 billion."></svg></div>
+<div><h3>What the model revealed: cash and reserves</h3><p class="note">Millions of dollars, at late-1995 prices with no growth</p><svg id="c2" role="img" aria-label="Simulated reserves. The competitor peaks near 6 million dollars and reaches zero around early 1999. MIIA property and casualty peaks near 25 million and lasts to about 2006."></svg></div>
+</div>
+<p class="note">Values read by eye from Figures 2 and 5 of the paper, so approximate. P&amp;C means property and casualty. MIIA’s workers’ compensation reserves, about $60 million in 1995, are not drawn.</p>
+</header>
+
+<section><h2>A nonprofit faces a rival it cannot explain</h2><div class="text">
+<p>The Massachusetts Interlocal Insurance Association, or <dfn data-k="miia">MIIA</dfn>, existed because commercial insurers had proved unreliable. When they abandoned towns in the mid-1980s, premiums often doubled or cover vanished, so municipalities formed a <dfn data-k="pool">self-insurance pool</dfn> whose main purpose was stability. By the early 1990s it led the market in <dfn data-k="wc">workers’ compensation</dfn> and insured about 40% of the state’s cities and towns for <dfn data-k="pc">property and casualty</dfn>.</p>
+<p>Then one commercial agency, run by a forceful <dfn data-k="mga">managing general agent</dfn>, went from under 10% of the property and casualty market to about 70% in roughly five years. It did so with strikingly low <dfn data-k="premium">premium rates</dfn>, and every other commercial rival left. MIIA answered with discounts, which slowed its losses of market share but ate into the <dfn data-k="reserves">reserves</dfn> that kept its own prices steady.</p>
+<p>The puzzle was that MIIA should have been the cheaper insurer, since it paid no taxes, commissions or profits. Its <dfn data-k="actuary">actuaries</dfn> could say that matching the rival was imprudent, but not how the rival managed it, how long it could go on, or what MIIA should do. When the agency extended its low prices to workers’ compensation, MIIA’s most important line, one director wondered aloud whether the organization would exist in a couple of years.</p>
+</div></section>
+
+<section><style>
+.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+@media(max-width:700px){.sim{grid-template-columns:minmax(0,1fr)}}
+.sim label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}.sim output{color:var(--claret);white-space:nowrap}
+.sim input{width:100%;height:44px;margin:0 0 6px;accent-color:var(--claret)}
+#say{font-weight:600;margin:0 0 8px;min-height:3.2em}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pre button{min-height:44px;padding:0 14px;border:1px solid var(--teal);border-radius:4px;background:none;color:var(--teal);font:600 15px "Libre Franklin",Arial,sans-serif;cursor:pointer}
+</style>
+<h2>Growth can hide a price that is too low</h2><div class="text">
+<p>The answer lies in a <dfn data-k="delay">delay</dfn>. An insurer collects the premium at the start of a policy but settles the <dfn data-k="claims">claims</dfn> over years; for property and casualty, about 80% are paid within five years and nearly all within nine. In the meantime the money sits in the bank earning <dfn data-k="invinc">investment income</dfn>, and looks like wealth.</p>
+<p>An insurer that charges less than its eventual costs can therefore look healthy for as long as it grows, because each year’s larger intake of new premiums covers the bills from earlier, smaller years. The authors liken this to a <dfn data-k="ponzi">Ponzi scheme</dfn>. Once growth slows, the old claims catch up. And the rival was running out of room to grow: the high-cost insurers it had displaced were gone, leaving only low-cost MIIA.</p></div>
+<div class="sim"><div>
+<div class="pre"><button type="button" data-p="82,30,8">Cheap and growing</button><button type="button" data-p="82,0,0">Cheap, no growth</button><button type="button" data-p="100,0,0">Full price</button></div>
+<label for="price"><span>Price, as a share of full cost</span><output id="o1"></output></label><input id="price" type="range" min="70" max="110" value="82">
+<label for="grow"><span>Growth per year</span><output id="o2"></output></label><input id="grow" type="range" min="0" max="50" step="5" value="30">
+<label for="last"><span>Growth lasts</span><output id="o3"></output></label><input id="last" type="range" min="0" max="20" value="8">
+</div><div><p id="say" aria-live="polite"></p><svg id="c3" role="img" aria-label="Toy model of cash and unpaid claims over 25 years"></svg></div></div>
+<p class="note" style="margin-top:10px">A toy model made for this page, not the authors’ simulator. It assumes that 70% of cost is claims, paid over nine years with 80% in the first five; 30% is expenses, paid at once; and cash earns 5%. Year-1 costs are 100, and starting cash is 30.</p>
+</section>
+
+<section><style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:20px;border-top:3px solid var(--ink);padding-top:16px}
+.ways p,.ways .def{font-size:16px}.ways .def{margin-left:8px}
+</style>
+<h2>How to measure a company you cannot see inside</h2><div class="text">
+<p>Consultants from Ventana Systems built one compact <dfn data-k="structure">model structure</dfn> in which premiums and investment income flow into a <dfn data-k="stock">stock</dfn> of cash, while loss payments, operating expenses and <dfn data-k="reins">reinsurance</dfn> flow out. A second stock holds claims not yet paid. The same structure served both MIIA and its rival; only the <dfn data-k="param">parameters</dfn> differed.</p>
+<p>MIIA’s own numbers were on file, but the rival’s were not, so the team estimated them at three levels of detail.</p></div>
+<div class="ways">
+<div><h3>Below the model: individual towns</h3><p>Lists of the rival’s customers at four dates, compared with MIIA’s members, suggested that both insured similar risks. Town payrolls were too slow to collect, so population served as a <dfn data-k="surrogate">surrogate</dfn>, after a check on MIIA’s own members showed that the two were highly correlated.</p></div>
+<div><h3>At the model’s level: published totals</h3><p>Annual reports of the rival’s insurance company gave its investment returns, which were moderately better than MIIA’s. The <dfn data-k="lossprofile">loss profile</dfn> and reinsurance cost per claim were taken to be the same as MIIA’s, with supporting analyses.</p></div>
+<div><h3>Above the model: what must be true</h3><p>Pricing and expenses stayed hidden, but regulatory filings gave three years of <dfn data-k="ratios">financial ratios</dfn>. <dfn data-k="indirect">Indirect measurement</dfn> found the hidden values that best reproduced those ratios, given everything else already known.</p></div>
+</div>
+<div class="text" style="margin-top:20px"><p>No single source was strong, and the authors say plainly that the statistical tests were weak. What narrowed the answer was the requirement that every fact fit within one consistent set of accounts, a form of <dfn data-k="abductive">abductive reasoning</dfn>. The rival’s premiums really were very low, and it had found no secret way of cutting costs.</p></div>
+</section>
+
+<section><style>
+table{border-collapse:collapse;width:100%;max-width:680px;margin:18px 0 8px;margin-inline:auto;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:bottom;font-size:16px}thead th{border-bottom:2px solid var(--ink);font-size:14px}td:last-child{color:var(--claret);font-weight:800}
+section>table{margin-left:max(0px,calc((100% - 1080px)/2))}
+</style>
+<h2>MIIA had years to act; the rival was years too late</h2><div class="text">
+<p>With the numbers in place, the model showed the rival insuring about twice as much property as MIIA with roughly a quarter of the property and casualty reserves. At late-1995 prices and with no growth, its cash ran out in early 1999. Even implausibly fast growth bought only another year or two, and price rises steep enough to rescue it would have driven customers away.</p>
+<p>MIIA’s prices were also too low to last, just as its actuaries had warned, but it had built its reserves in an era of higher prices. <dfn data-k="sens">Sensitivity tests</dfn> showed that <dfn data-k="modest">modest yearly increases</dfn> would be enough, and that even these could wait.</p></div>
+<table><caption style="text-align:left;font-weight:600;padding-bottom:6px">Latest year to start raising prices and still avoid running out of cash</caption>
+<thead><tr><th scope="col">If the business grows</th><th scope="col">MIIA workers’ comp</th><th scope="col">MIIA P&amp;C</th><th scope="col">Rival P&amp;C</th></tr></thead>
+<tbody><tr><th scope="row">0% a year</th><td>2004</td><td>2003</td><td>1987</td></tr><tr><th scope="row">10% a year</th><td>2002</td><td>2002</td><td>1987</td></tr><tr><th scope="row">20% a year</th><td>2001</td><td>2001</td><td>1987</td></tr></tbody></table>
+<div class="text"><p class="note">Table 3 of the paper; the analysis dates from late 1995 and early 1996. Faster growth brings MIIA’s deadline forward because underpriced policies drain reserves sooner.</p>
+<p>One worry remained: would customers leave if MIIA raised its prices? Records of towns that had switched insurers suggested not. Surveys had them saying that price mattered a great deal, but few actually shopped around, a gap between <dfn data-k="pref">expressed and revealed preference</dfn>.</p></div>
+</section>
+
+<section><h2>MIIA won by leaving the fight</h2><div class="text">
+<p>In January 1996 the findings went to MIIA’s board. It raised property and casualty prices by 2.5% and declined to match the rival’s workers’ compensation offer. The authors credit more than the presentation: the results agreed with outside advisers, matched data that people already trusted, and had been tested by MIIA’s own executives, who found and saw corrected two minor flaws through <dfn data-k="extreme">extreme condition tests</dfn>.</p>
+<p>By July 2000 the insurance company behind the rival had withdrawn from the municipal business. The agency found a second insurer, which entered <dfn data-k="rehab">rehabilitation</dfn> in 2002 and was later liquidated, leaving towns to claim on a <dfn data-k="guarantee">state guarantee fund</dfn>. Many turned to MIIA.</p></div>
+<div style="margin-top:22px"><h3>Public entities with MIIA property and casualty policies</h3><p class="note">Read by eye from Figure 7</p><svg id="c4" role="img" aria-label="MIIA members rise from about 64 in 1987 to 165 in 1995, 222 in 2001 and 299 in 2003, then level off near 314 by 2011"></svg></div>
+</section>
+
+<section><h2>What the case teaches, and where to be careful</h2><div class="text">
+<p>The broader lesson is that market share measures sales, not strength. When costs arrive long after revenue, the visible numbers can point the wrong way, and gathering more facts does not help until something forces them to agree with one another. A <dfn data-k="calib">calibrated</dfn> simulation does that, and it let MIIA choose a <dfn data-k="sustain">sustainable</dfn> price over two bad options: surrendering the market, or winning a ruinous war and then raising prices sharply to recover.</p>
+<p>The account does come from the client and its consultants, and it describes one case without a comparison. The outcome fits the diagnosis, although the first insurer’s exit in 2000 came somewhat after the no-growth estimate of 1999, and the authors stress that no single run was offered as a forecast. The second insurer’s failure is attributed to its heavy use of managing general agents and of reinsurance, so it is not direct proof of the model.</p>
+<p>Two details in the paper also deserve a second look. Table 2 compares the model with ratios as of 1997, which is later than the January 1996 board meeting, so the printed fit cannot be exactly what the board saw. And the caption to Figure 6 says that reserves run out around 2010 if price rises start in late 1995, whereas the chart shows that early start producing the highest reserves; the thick line that falls to zero appears to be the case with no increases at all.</p></div>
+</section>
+
+<footer style="border-top:3px solid var(--ink)"><p class="note">Based on Corcoran, S., Graham, A. K., Arthur, W. B. and Peterson, D. W., “A competitor’s strategy unclothed: How indirect measurement justified not fighting an insurance price war” (2012). Definitions combine the paper’s usage with general background. The points in the last two paragraphs are this page’s reading, not the authors’.</p></footer>
+<button id="shut" type="button" hidden>Close all definitions</button>
+
+<script>
+{
+const T=(k,t)=>`<dfn data-k="${k}">${t}</dfn>`;
+const D={
+sd:`A way of studying how systems change over time by simulating their ${T('stock','stocks')}, flows and ${T('feedback','feedback loops')}. Jay Forrester founded it at MIT in the late 1950s.`,
+feedback:`A closed chain of cause and effect, in which a change eventually comes back to influence itself. Rivals cutting prices in answer to each other form one, as in an ${T('arms','arms race')}.`,
+arms:`Escalation in which each side reacts to the other and both end up worse off. The authors suggest that the rival may have cut prices further than it wished because it saw MIIA’s discounts as a threat.`,
+pricewar:`Rivals repeatedly undercutting one another. The winner is usually whoever can absorb losses longest, which makes ${T('reserves','reserves')} matter more than ${T('share','market share')}.`,
+share:`The portion of a market that one seller holds. It shows how much has been sold, not whether the ${T('premium','price')} covers the cost.`,
+miia:`A nonprofit formed in 1982 by the Massachusetts Municipal Association. It became a ${T('pool','self-insurance pool')} after commercial cover collapsed in 1985–86, and serves cities, towns and bodies such as school and water districts.`,
+pool:`A group whose members pay into a common fund that covers their losses, in place of buying cover from a commercial insurer. Together they achieve ${T('riskpool','risk pooling')} that most towns are too small to manage alone.`,
+riskpool:`Combining many separate risks so that the total becomes more predictable than any one of them. It fails when a single event hits many members at once, which is why pools buy ${T('reins','reinsurance')}.`,
+wc:`Insurance that pays medical costs and lost wages when employees are hurt at work. Its cost follows a town’s total payroll, the best predictor of ${T('incurred','losses')} that the team found for this line.`,
+pc:`Insurance for damage to property and for legal ${T('liability','liability')} to others, often shortened to P&C. In the model, total insured property value was enough to predict its overall ${T('incurred','losses')}.`,
+liability:`Legal responsibility for harm to someone else. Such claims can take years to settle, which lengthens the ${T('delay','delay')} between premium and payment.`,
+mga:`An agent to whom an insurance company hands powers that it would normally keep, such as setting prices and reporting claims. The agent decides, but the insurer carries the risk, which creates ${T('moral','moral hazard')} and makes it possible to ${T('burn','burn a book')}.`,
+moral:`The temptation to take more risk when someone else bears the consequences. An agent paid on sales may gain from ${T('premium','prices')} that eventually hurt the insurer.`,
+burn:`Insurance slang for loading an insurer with risks it does not fully understand, then walking away and leaving it to pay. A “book” is a line of insurance business. The paper reports only rumors that this agent had done so.`,
+premium:`What a customer pays for cover, relative to the amount insured. To last, it must cover expected ${T('claims','claims')}, expenses and ${T('reins','reinsurance')}, after allowing for ${T('invinc','investment income')}.`,
+reserves:`Cash and investments held to pay future ${T('claims','claims')}. A large balance is not necessarily wealth, because much of it may already be owed; what counts is reserves compared with ${T('latent','latent claims')}.`,
+latent:`Claims that will have to be paid for losses already covered, though the bill has not yet arrived. In the model they accumulate in the second ${T('stock','stock')}.`,
+actuary:`A specialist who estimates the cost of future risks and the ${T('premium','premiums')} needed to cover them. MIIA’s had tended to overestimate losses in the past, one reason its management doubted their warnings.`,
+delay:`The time between a cause and its effect. Here it separates collecting a ${T('premium','premium')} from paying the ${T('claims','claims')}, and the longer it is, the longer a mistaken price stays hidden.`,
+claims:`Customers’ requests to be paid for losses. Each begins as an ${T('incurred','incurred loss')} and becomes a cash payment only after it has been assessed and settled.`,
+incurred:`A loss that has happened and that the insurer must cover, whether or not it has been paid. The gap between incurred and paid losses makes up the ${T('latent','latent claims')}.`,
+invinc:`Interest and returns earned on premiums held until claims fall due. It lets an insurer charge a little less than its full costs, but could not make up for ${T('premium','premiums')} as low as the rival’s.`,
+ponzi:`A fraud that pays earlier investors with money from later ones, and collapses when new money slows. The authors compare the cash pattern: new ${T('premium','premiums')} were covering old ${T('claims','claims')}. They do not establish that the agent intended it.`,
+structure:`The map of what causes what in a model, before any numbers are chosen. This one tracks two ${T('stock','stocks')} and their flows; adding ${T('param','parameters')} turns the map into a simulation.`,
+stock:`Something that accumulates, like water in a bathtub, and changes only through its inflows and outflows. Cash is one, and unpaid ${T('claims','claims')} are another. Accountants would find stocks on the balance sheet and ${T('flow','flows')} on the income statement.`,
+flow:`The rate at which a ${T('stock','stock')} fills or drains, such as premiums received or losses paid in a year.`,
+reins:`Insurance for insurers. MIIA paid to pass on, or “cede”, rare and enormous losses to a company that spreads them worldwide. After the attacks of September 11, 2001, its cost to MIIA rose by around 300% in three years.`,
+param:`A number that sets how strongly or quickly something in a model acts, such as the average expense per policy. Choosing values so that the model matches history is ${T('calib','calibration')}.`,
+calib:`Adjusted so that simulated history agrees with real data. A good fit does not prove a model right, but it rules out many ${T('param','parameter')} values and so narrows the uncertainty left for ${T('sens','sensitivity tests')}.`,
+surrogate:`An easily obtained measure that stands in for one that is hard to get. It is only as good as its ${T('corr','correlation')} with the real thing, and here it was trusted for large groups of towns, not single ones.`,
+corr:`The degree to which two quantities rise and fall together. High correlation lets one predict the other, without showing that either causes it.`,
+lossprofile:`The pattern of when and how much an insurer pays for each unit of risk it takes on. It fixes the length of the ${T('delay','delay')} in the model.`,
+ratios:`Standard measures of an insurer’s results, each a share of premiums. The ${T('expratio','expense ratio')}, ${T('lossratio','loss ratio')} and ${T('combratio','combined ratio')} were used here.`,
+expratio:`Operating expenses divided by total ${T('premium','premiums')}.`,
+lossratio:`Payments on claims from one year’s policies, divided by that year’s ${T('premium','premiums')}. Below 1, premiums have exceeded claim payments so far. The rival’s figures were roughly 0.33 to 0.42, but because of the ${T('delay','delay')} recent years can look better than they will turn out.`,
+combratio:`Claim payments plus operating expenses, divided by ${T('premium','premiums')}. Above 1, policies lose money before ${T('invinc','investment income')}. The rival’s stood at 0.79 to 0.92 as of 1997, with some ${T('claims','claims')} still to come.`,
+indirect:`Working out something that cannot be observed from its effects on things that can. Astronomers inferred Neptune from the motion of Uranus. Here the method was ${T('mle','maximum likelihood estimation')}.`,
+mle:`Choosing the ${T('param','parameter')} values under which the observed data would have been most probable. For this model it amounted to weighted ${T('lsq','least squares')}.`,
+lsq:`Finding the best fit by making the total of the squared gaps between model and data as small as possible. Weighting lets more reliable data count for more.`,
+abductive:`Reasoning to the explanation that best fits all the known facts. It is weak with few facts, since a wet lawn may mean a sprinkler and not rain, and grows stronger as each further fact ${T('constrain','rules out alternatives')}.`,
+constrain:`One way to measure this is to run a model thousands of times with random ${T('param','parameters')} and keep only the runs that match the data. The spread that remains shows how uncertain the conclusion still is. The authors cite this method, called fit-constrained Monte Carlo analysis.`,
+sens:`Changing a model’s assumptions to see whether its conclusions change. If they hold across every plausible ${T('param','parameter')} value, the remaining uncertainty no longer matters to the ${T('robust','decision')}.`,
+robust:`A choice that works across the plausible range of futures is called robust. It need not be the best in any single one of them.`,
+modest:`The simulations for workers’ compensation used 2% a year. Small rises work because they compound, and because they lift the inflow to the ${T('stock','stock')} of cash every year from then on.`,
+pref:`Expressed preference is what people say they want, and revealed preference is what their choices show. MIIA’s customers voiced more ${T('elastic','price sensitivity')} than they acted on.`,
+elastic:`How strongly customers react to a change in price. The evidence covered moderate price differences only, so it does not show that a large increase would have been safe.`,
+extreme:`Feeding a model an unrealistic input, such as zero customers, to see whether it still behaves sensibly. Failures expose errors in the ${T('structure','model structure')} that ordinary conditions conceal.`,
+rehab:`A process in which a state regulator requires an insurer that cannot meet its ${T('claims','claims')}, or soon may not, to show how it will recover. In this case claim payments were suspended, and ${T('liquid','liquidation')} followed.`,
+liquid:`Closing a failed company and using what it still owns to pay those it owes. Policyholders left short may turn to a ${T('guarantee','guarantee fund')}.`,
+guarantee:`A state-run safety net that pays some claims when an insurer fails. The paper cites a limit of $300,000 for claimant liability, so towns could still be left with part of a large claim.`,
+sustain:`Able to continue indefinitely. For an insurer, that means ${T('premium','premiums')} that keep pace with eventual costs, so that ${T('reserves','reserves')} neither drain away nor need sudden rescue.`
+};
+const shut=document.getElementById('shut');
+const sync=()=>{shut.hidden=!document.querySelector('.def')};
+const prep=(root,path)=>root.querySelectorAll('dfn').forEach(e=>{
+  if(!D[e.dataset.k]||path.includes(e.dataset.k)){e.replaceWith(...e.childNodes);return}
+  e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-expanded','false');e._path=path});
+const close=e=>{e._box?.remove();e._box=null;e.setAttribute('aria-expanded','false');sync()};
+const toggle=e=>{
+  if(e._box)return close(e);
+  const k=e.dataset.k,host=e.closest('p'),b=document.createElement('div');b.className='def';
+  b.innerHTML=`<button type="button" aria-label="Close definition">×</button><p><strong></strong> ${D[k]}</p>`;
+  const w=e.textContent;b.querySelector('strong').textContent=w[0].toUpperCase()+w.slice(1)+'.';
+  prep(b,[...e._path,k]);
+  b.firstChild.onclick=()=>{close(e);e.focus()};
+  // keep open definitions in the order their terms appear
+  let at=host;while(at.nextElementSibling?._term&&(at.nextElementSibling._term.compareDocumentPosition(e)&4))at=at.nextElementSibling;
+  b._term=e;at.after(b);e._box=b;e.setAttribute('aria-expanded','true');sync()};
+prep(document.body,[]);
+document.addEventListener('click',v=>{const e=v.target.closest('dfn');if(e)toggle(e)});
+document.addEventListener('keydown',v=>{if((v.key==='Enter'||v.key===' ')&&v.target.matches?.('dfn')){v.preventDefault();toggle(v.target)}});
+shut.onclick=()=>{document.querySelectorAll('dfn[aria-expanded=true]').forEach(e=>{e._box=null;e.setAttribute('aria-expanded','false')});document.querySelectorAll('.def').forEach(d=>d.remove());sync()};
+
+const seq=(a,v)=>v.map((y,i)=>[a+i,y]);
+function chart(id,o){
+  const s=document.getElementById(id),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const L=38,R=20,Tp=22,B=26,X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R),Y=v=>H-B-v/o.y*(H-Tp-B);
+  let h=o.yt.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" fill="var(--soft)">${v}</text>`).join('')
+   +o.xt.map(v=>`<text x="${X(v)}" y="${H-6}" text-anchor="middle" fill="var(--soft)">${v}</text>`).join('');
+  if(o.v)h+=`<line x1="${X(o.v)}" x2="${X(o.v)}" y1="${Tp-4}" y2="${H-B}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="${X(o.v)}" y="12" text-anchor="${o.va||'middle'}" fill="var(--soft)">Time of analysis</text>`;
+  for(const q of o.s){h+=`<polyline fill="none" stroke="var(--${q.c})" stroke-width="3.5" stroke-linejoin="round" points="${q.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+   if(q.t)h+=`<text x="${X(q.at[0])}" y="${Y(q.at[1])}" text-anchor="${q.a||'start'}" fill="var(--${q.c})">${q.t}</text>`;
+   if(q.dot)h+=`<circle cx="${X(q.dot[0])}" cy="${Y(q.dot[1])}" r="6" fill="var(--${q.c})"/>`}
+  s.innerHTML=h}
+const el=i=>document.getElementById(i);
+const PAY=[.2,.2,.16,.13,.11,.08,.06,.04,.02],N=25;
+function run(p,g,n){let cash=30,vol=100,dead=0;const books=[],C=[[0,30]],O=[[0,0]];
+  for(let t=1;t<=N;t++){if(t>1&&t<=n+1)vol*=1+g;books.push(vol*.7);
+    let paid=0,owed=0;books.forEach((b,i)=>{const a=books.length-1-i;if(a<9){paid+=b*PAY[a];owed+=b*PAY.slice(a+1).reduce((x,y)=>x+y,0)}});
+    const next=cash*1.05+vol*p-vol*.3-paid;
+    O.push([t,owed]);if(next<=0){dead=t;C.push([t,0]);break}cash=next;C.push([t,cash])}
+  return{C,O,dead}}
+function sim(){
+  const p=+el('price').value,g=+el('grow').value,n=+el('last').value,r=run(p/100,g/100,n);
+  el('o1').textContent=p+'%';el('o2').textContent=g+'%';el('o3').textContent=n+(n===1?' year':' years');
+  const m=Math.max(...r.C.map(a=>a[1]),...r.O.map(a=>a[1])),mag=10**Math.floor(Math.log10(m)),st=[.2,.5,1,2].map(k=>k*mag).find(k=>m*1.1/k<=5)||mag*5,top=Math.ceil(m*1.1/st)*st,yt=[];
+  for(let i=0;i<=Math.round(top/st);i++)yt.push(Math.round(i*st*100)/100);
+  const pk=r.C.reduce((a,b)=>b[1]>a[1]?b:a),E=r.C.at(-1),U=r.O.at(-1);
+  el('say').textContent=r.dead?`Cash peaks in year ${pk[0]}, then runs out in year ${r.dead} with ${Math.round(U[1]).toLocaleString('en-US')} of claims still unpaid.`:E[1]>=U[1]?'Cash lasts all 25 years and covers every unpaid claim.':'Cash lasts all 25 years, but by the end it no longer covers the claims already owed.';
+  const far=v=>r.dead?v:N;
+  chart('c3',{x:[0,N],y:top,yt,xt:[0,5,10,15,20,25],s:[{c:'claret',p:r.O},{c:'teal',p:r.C,dot:r.dead?E:null}]});
+  el('c3').insertAdjacentHTML('beforeend',`<text x="44" y="13" fill="var(--teal)">Cash held</text><text x="124" y="13" fill="var(--claret)">Claims owed but unpaid</text>`)}
+function draw(){
+  chart('c1',{x:[1988,1996],y:7,yt:[0,2,4,6],xt:[1988,1990,1992,1994,1996],v:1995.4,va:'end',s:[
+   {c:'teal',p:seq(1988,[1.03,1.07,1.6,2.13,2.68,2.74,3.04,3.08,3.41]),t:'MIIA',at:[1989.7,2.05],a:'end'},
+   {c:'claret',p:[[1988,.5],[1992,1.79],[1996,6.6]],t:'Competitor',at:[1993.7,4.7],a:'end'}]});
+  chart('c2',{x:[1986,2006],y:30,yt:[0,10,20,30],xt:[1986,1991,1996,2001,2006].map(v=>v),v:1995.4,s:[
+   {c:'teal',p:seq(1986,[0,0,1,4,8.5,13,18.5,22.5,24.7,25.5,24.8,23.5,22,20,18,16,13.5,11,8,5,2]),t:'MIIA P&amp;C',at:[1999.8,20.5]},
+   {c:'claret',p:[...seq(1986,[0,0,.2,.7,1.5,2.3,3.2,5,6.2,5.9,5.5,4,1.5]),[1998.4,0]],t:'Competitor P&amp;C',at:[1996,7.6],dot:[1998.4,0]}]});
+  chart('c4',{x:[1987,2011],y:350,yt:[0,100,200,300],xt:innerWidth<600?[1987,1995,2003,2011]:[1987,1991,1995,1999,2003,2007,2011],v:1995.4,s:[
+   {c:'teal',p:seq(1987,[64,90,102,125,140,148,157,161,165,182,205,204,212,215,222,277,299,307,311,312,313,317,316,313,314]),t:'Rival’s insurer fails',at:[2001,268],a:'end'}]});
+  sim()}
+for(const i of['price','grow','last'])el(i).oninput=sim;
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>{const v=b.dataset.p.split(',');['price','grow','last'].forEach((i,j)=>el(i).value=v[j]);sim()});
+draw();const ro=new ResizeObserver(draw);['c1','c2','c3','c4'].forEach(i=>ro.observe(el(i)));
+}
+</script></body></html>
